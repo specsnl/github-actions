@@ -22,3 +22,14 @@ jobs:
         run: echo "::add-matcher::.github/actionlint-matcher.json"
       - name: Run actionlint
         run: docker compose run --rm actionlint -color
+
+  bake-tests:
+    name: Bake tests
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Run the specs.hcl fixture tests
+        run: bake/test/run.sh
