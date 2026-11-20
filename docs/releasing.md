@@ -18,7 +18,7 @@ fails when a workflow starts referencing this repository by tag again.
 
 Consumers get `specs.hcl` from the version of `bake.yml` they call, so a change to it reaches them with the next tag
 they move to. It changes what they publish, so check the fixture test diff as carefully as the change itself.
-`task test:update` rewrites the expected output of the fixture and pipeline tests.
+`task test:update` rewrites the expected output of the fixture tests.
 
 ## Versioning
 
@@ -47,5 +47,6 @@ Dependabot also updates the actionlint image in `compose.yml`. That is the only 
 The zizmor version is not updated by dependabot. Keep the one in `lint.yml` in step with `ZIZMOR_VERSION` in
 `Taskfile.dist.yml`.
 
-To exercise the publish job as well, run `test-bake.yml` manually with `push` on. It publishes
-`ghcr.io/specsnl/github-actions/e2e` and `…/e2e-cli`.
+`test-bake.yml` exercises the publish job too: on a pull request from this repository and on a push to `main` it
+publishes `ghcr.io/specsnl/github-actions/e2e` and `…/e2e-cli`, and its `Verify` job checks the platforms and
+annotations of what was published. A manual run publishes only with `push` on.
