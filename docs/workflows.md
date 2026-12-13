@@ -23,6 +23,27 @@ Builds one platform and pushes it by digest. Run it once per platform.
 | `push`             | string  | —            | `"true"` / `"false"`; defaults to pushing, except for dependabot |
 | `disable-apparmor` | boolean | `false`      | Disable AppArmor on the runner before building                   |
 
+| Secret          | Required | Description                                                                     |
+|-----------------|----------|---------------------------------------------------------------------------------|
+| `build-secrets` | no       | Build secrets as `id=value` lines, exposed to the build together with `secrets` |
+
+`build-secrets` is how a secret reaches the build: a calling workflow can't use the `secrets` context in `with:`, so
+the `secrets` input can only carry values that aren't secret to the caller. For example, to give the build the
+workflow's own token:
+
+```yaml
+build:
+  uses: specsnl/github-actions/.github/workflows/build.yml@<tag>
+  secrets:
+    build-secrets: |
+      github_token=${{ secrets.GITHUB_TOKEN }}
+```
+
+```dockerfile
+RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN,required=false \
+    some-command-that-calls-the-github-api
+```
+
 The registry login step is skipped for dependabot, which is why `push` defaults the way it does.
 
 ## `merge.yml`

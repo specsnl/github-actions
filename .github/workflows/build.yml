@@ -59,6 +59,12 @@ on:
         description: Disable AppArmor for the build
         type: boolean
         default: false
+    secrets:
+      build-secrets:
+        description: >-
+          Build secrets as "id=value" lines, exposed to the build together with the secrets input. A Dockerfile reads
+          one with RUN --mount=type=secret,id=<id>.
+        required: false
 
 jobs:
   build:
@@ -101,6 +107,8 @@ jobs:
           title: ${{ inputs.title }}
           description: ${{ inputs.description }}
           version: ${{ inputs.version }}
-          secrets: ${{ inputs.secrets }}
+          secrets: |
+            ${{ inputs.secrets }}
+            ${{ secrets.build-secrets }}
           build-args: ${{ inputs.build-args }}
           push: ${{ inputs.push }}
