@@ -41,4 +41,5 @@ builds an image, so a bump is only exercised for real once a consumer runs it.
 
 Such a bump still needs a release before it reaches anyone, and it is a normal change: it needs the internal reference
 commit and a tag like any other. In the consuming repositories the same dependabot updates the pin on these workflows,
-and those pull requests build without publishing — see [what dependabot gets](pipeline.md#what-dependabot-gets).
+and those pull requests build without publishing — see
+[what dependabot and forks get](pipeline.md#what-dependabot-and-forks-get).

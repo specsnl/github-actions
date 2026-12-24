@@ -42,7 +42,7 @@ on:
       push:
         description: >-
           Create and push the manifest ("true"/"false"). Must match the build's push. Defaults to
-          pushing, except for dependabot.
+          pushing, except for dependabot and pull requests from a fork.
         type: string
         required: false
 
@@ -53,7 +53,8 @@ jobs:
     # Skipped per step rather than per job: a job skipped by its `if` reports under its raw,
     # unevaluated name, so it never satisfies a required "Merge Images" check.
     env:
-      PUSH: ${{ inputs.push || github.actor != 'dependabot[bot]' }}
+      # Keep the default in sync with build-image.
+      PUSH: ${{ inputs.push || (github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) }}
     steps:
 
       - name: Skip merge

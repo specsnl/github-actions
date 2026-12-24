@@ -31,8 +31,8 @@ inputs:
     required: false
   push:
     description: >-
-      Push the image to the registry by digest. Defaults to true, except for dependabot and when
-      load is enabled.
+      Push the image to the registry by digest. Defaults to true, except for dependabot, pull
+      requests from a fork and when load is enabled.
     required: false
   load:
     description: >-
@@ -76,7 +76,8 @@ runs:
       env:
         PUSH: ${{ inputs.push }}
         LOAD: ${{ inputs.load }}
-        DEFAULT_PUSH: ${{ github.actor != 'dependabot[bot]' }}
+        # A pull request from a fork gets a read-only token. Keep in sync with merge.yml.
+        DEFAULT_PUSH: ${{ github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
         LOCAL_TAG: ${{ steps.raw_tag.outputs.lowercase }}
       run: |
         platform=${{ inputs.platform }}

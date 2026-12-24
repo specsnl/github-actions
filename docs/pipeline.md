@@ -87,14 +87,15 @@ writing `key=`, so an event without a derived version leaves `org.opencontainers
 `create-manifest` accepts a multiline `image-name`. The first line is the primary name — the one the digests were
 pushed under and the one the inspect step reports — and every line is tagged from the same manifest.
 
-## What dependabot gets
+## What dependabot and forks get
 
-Dependabot pull requests only ever build; they never publish.
+Pull requests from dependabot and from a fork only ever build; they never publish. Their `GITHUB_TOKEN` is read-only,
+also when a maintainer re-runs the workflow.
 
-- The registry login step in `build.yml` is skipped.
+- The registry login step in `build.yml` is skipped for dependabot. A fork does log in, with its read-only token.
 - `build-image` defaults `push` to false, so the build runs but writes nothing to the registry.
 - `merge.yml` defaults `push` to false too, so its job runs but skips every step and nothing is tagged. It is not
   skipped as a whole job: GitHub would report that under its unevaluated name, and a required `Merge Images` check would
   never pass.
 
-The point is that the build itself still has to succeed before a dependency bump can be merged.
+The point is that the build itself still has to succeed before the pull request can be merged.

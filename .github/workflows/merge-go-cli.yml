@@ -58,7 +58,7 @@ on:
       push:
         description: >-
           Create and push the manifest ("true"/"false"). Must match the build's push. Defaults to
-          pushing, except for dependabot.
+          pushing, except for dependabot and pull requests from a fork.
         type: string
         required: false
 
