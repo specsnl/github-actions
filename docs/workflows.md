@@ -7,21 +7,21 @@ Every input, per workflow. Call them with
 
 Builds one platform and pushes it by digest. Run it once per platform.
 
-| Input              | Type    | Default      | Description                                                      |
-|--------------------|---------|--------------|------------------------------------------------------------------|
-| `runs-on`          | string  | *required*   | Runner name, i.e. `ubuntu-24.04` or `ubuntu-24.04-arm`           |
-| `platform`         | string  | *required*   | Platform, i.e. `linux/amd64`                                     |
-| `image-name`       | string  | *required*   | Image name; lowercased before use                                |
-| `dockerfile`       | string  | `Dockerfile` | Dockerfile path                                                  |
-| `context`          | string  | `.`          | Build context path                                               |
-| `target`           | string  | —            | Dockerfile stage to build; omit for the default (last) stage     |
-| `title`            | string  | —            | Overrides `org.opencontainers.image.title`                       |
-| `description`      | string  | —            | Overrides `org.opencontainers.image.description`                 |
-| `version`          | string  | —            | Sets `org.opencontainers.image.version`; match `merge.yml`'s     |
-| `secrets`          | string  | —            | Secrets to expose to the build (multiline)                       |
-| `build-args`       | string  | —            | Build-time variables (multiline `KEY=value`)                     |
-| `push`             | string  | —            | `"true"` / `"false"`; defaults to pushing, except for dependabot |
-| `disable-apparmor` | boolean | `false`      | Disable AppArmor on the runner before building                   |
+| Input              | Type    | Default      | Description                                                                |
+|--------------------|---------|--------------|----------------------------------------------------------------------------|
+| `runs-on`          | string  | *required*   | Runner name, i.e. `ubuntu-24.04` or `ubuntu-24.04-arm`                     |
+| `platform`         | string  | *required*   | Platform, i.e. `linux/amd64`                                               |
+| `image-name`       | string  | *required*   | Image name; lowercased before use                                          |
+| `dockerfile`       | string  | `Dockerfile` | Dockerfile path                                                            |
+| `context`          | string  | `.`          | Build context path                                                         |
+| `target`           | string  | —            | Dockerfile stage to build; omit for the default (last) stage               |
+| `title`            | string  | —            | Overrides `org.opencontainers.image.title`                                 |
+| `description`      | string  | —            | Overrides `org.opencontainers.image.description`                           |
+| `version`          | string  | —            | Sets `org.opencontainers.image.version`; match `merge.yml`'s               |
+| `secrets`          | string  | —            | Secrets to expose to the build (multiline)                                 |
+| `build-args`       | string  | —            | Build-time variables (multiline `KEY=value`)                               |
+| `push`             | string  | —            | `"true"` / `"false"`; defaults to pushing, except for dependabot and forks |
+| `disable-apparmor` | boolean | `false`      | Disable AppArmor on the runner before building                             |
 
 | Secret          | Required | Description                                                                     |
 |-----------------|----------|---------------------------------------------------------------------------------|
@@ -44,26 +44,27 @@ RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN,required=false \
     some-command-that-calls-the-github-api
 ```
 
-The registry login step is skipped for dependabot, which is why `push` defaults the way it does.
+`push` defaults to off for dependabot and for pull requests from a fork, because their token can't write packages. See
+[what dependabot and forks get](pipeline.md#what-dependabot-and-forks-get).
 
 ## `merge.yml`
 
 Merges the digests from `build.yml` into one tagged multi-arch manifest. Run it once, with `needs:` on the build job.
-When `push` is off — by default for dependabot — the job still runs but skips every step, so a required `Merge Images`
-check reports success.
+When `push` is off — by default for dependabot and forks — the job still runs but skips every step, so a required
+`Merge Images` check reports success.
 
-| Input         | Type   | Default    | Description                                                          |
-|---------------|--------|------------|----------------------------------------------------------------------|
-| `runs-on`     | string | *required* | Runner name                                                          |
-| `image-name`  | string | *required* | Image name; multiline tags one manifest under several names          |
-| `target`      | string | —          | The target the digests were built from; must match the build job     |
-| `title`       | string | —          | Overrides `org.opencontainers.image.title`                           |
-| `description` | string | —          | Overrides `org.opencontainers.image.description`                     |
-| `version`     | string | —          | Sets `org.opencontainers.image.version`                              |
-| `raw-tag`     | string | `latest`   | Tag used on `workflow_dispatch` runs                                 |
-| `raw-tags`    | string | —          | Extra `metadata-action` tag directives (multiline), appended         |
-| `flavor`      | string | —          | `metadata-action` flavor directives (multiline), i.e. `latest=false` |
-| `push`        | string | —          | `"true"` / `"false"`; defaults to pushing, except for dependabot     |
+| Input         | Type   | Default    | Description                                                                |
+|---------------|--------|------------|----------------------------------------------------------------------------|
+| `runs-on`     | string | *required* | Runner name                                                                |
+| `image-name`  | string | *required* | Image name; multiline tags one manifest under several names                |
+| `target`      | string | —          | The target the digests were built from; must match the build job           |
+| `title`       | string | —          | Overrides `org.opencontainers.image.title`                                 |
+| `description` | string | —          | Overrides `org.opencontainers.image.description`                           |
+| `version`     | string | —          | Sets `org.opencontainers.image.version`                                    |
+| `raw-tag`     | string | `latest`   | Tag used on `workflow_dispatch` runs                                       |
+| `raw-tags`    | string | —          | Extra `metadata-action` tag directives (multiline), appended               |
+| `flavor`      | string | —          | `metadata-action` flavor directives (multiline), i.e. `latest=false`       |
+| `push`        | string | —          | `"true"` / `"false"`; defaults to pushing, except for dependabot and forks |
 
 See [How the image pipeline works](pipeline.md#tags) for what gets tagged by default.
 
@@ -100,41 +101,41 @@ Fans out into one `merge.yml` call per PHP stage.
 
 `build.yml` plus the version build arg. See [Go CLI images](go-cli.md).
 
-| Input               | Type    | Default      | Description                                                      |
-|---------------------|---------|--------------|------------------------------------------------------------------|
-| `runs-on`           | string  | *required*   | Runner name                                                      |
-| `platform`          | string  | *required*   | Platform                                                         |
-| `image-name`        | string  | *required*   | Image name                                                       |
-| `version`           | string  | *required*   | Version injected into the binary, i.e. the release tag           |
-| `version-build-arg` | string  | *required*   | Dockerfile ARG the version is passed to, i.e. `SPECS_VERSION`    |
-| `dockerfile`        | string  | `Dockerfile` | Dockerfile path                                                  |
-| `context`           | string  | `.`          | Build context path                                               |
-| `target`            | string  | —            | Dockerfile stage to publish                                      |
-| `title`             | string  | —            | Overrides `org.opencontainers.image.title`                       |
-| `description`       | string  | —            | Overrides `org.opencontainers.image.description`                 |
-| `build-args`        | string  | —            | Additional build-time variables, appended to the version arg     |
-| `secrets`           | string  | —            | Secrets to expose to the build                                   |
-| `push`              | string  | —            | `"true"` / `"false"`; defaults to pushing, except for dependabot |
-| `disable-apparmor`  | boolean | `false`      | Disable AppArmor on the runner before building                   |
+| Input               | Type    | Default      | Description                                                                |
+|---------------------|---------|--------------|----------------------------------------------------------------------------|
+| `runs-on`           | string  | *required*   | Runner name                                                                |
+| `platform`          | string  | *required*   | Platform                                                                   |
+| `image-name`        | string  | *required*   | Image name                                                                 |
+| `version`           | string  | *required*   | Version injected into the binary, i.e. the release tag                     |
+| `version-build-arg` | string  | *required*   | Dockerfile ARG the version is passed to, i.e. `SPECS_VERSION`              |
+| `dockerfile`        | string  | `Dockerfile` | Dockerfile path                                                            |
+| `context`           | string  | `.`          | Build context path                                                         |
+| `target`            | string  | —            | Dockerfile stage to publish                                                |
+| `title`             | string  | —            | Overrides `org.opencontainers.image.title`                                 |
+| `description`       | string  | —            | Overrides `org.opencontainers.image.description`                           |
+| `build-args`        | string  | —            | Additional build-time variables, appended to the version arg               |
+| `secrets`           | string  | —            | Secrets to expose to the build                                             |
+| `push`              | string  | —            | `"true"` / `"false"`; defaults to pushing, except for dependabot and forks |
+| `disable-apparmor`  | boolean | `false`      | Disable AppArmor on the runner before building                             |
 
 ## `merge-go-cli.yml`
 
 `merge.yml` plus the semver tag set a CLI release wants.
 
-| Input         | Type    | Default    | Description                                                               |
-|---------------|---------|------------|---------------------------------------------------------------------------|
-| `runs-on`     | string  | *required* | Runner name                                                               |
-| `image-name`  | string  | *required* | Image name                                                                |
-| `target`      | string  | —          | The target the digests were built from                                    |
-| `variant`     | string  | —          | Publish as a tag-suffixed variant, i.e. `alpine`                          |
-| `version`     | string  | —          | Sets `org.opencontainers.image.version`; defaults to the tag without `v`  |
-| `title`       | string  | —          | Overrides `org.opencontainers.image.title`                                |
-| `description` | string  | —          | Overrides `org.opencontainers.image.description`                          |
-| `latest`      | boolean | `true`     | Move `:latest` (or `:<variant>`); only ever applies to a stable tag       |
-| `raw-tag`     | string  | `latest`   | Tag used on `workflow_dispatch` runs                                      |
-| `raw-tags`    | string  | —          | Extra tag directives, appended after this workflow's                      |
-| `flavor`      | string  | —          | Extra flavor directives, appended after this workflow's, so they override |
-| `push`        | string  | —          | `"true"` / `"false"`; defaults to pushing, except for dependabot          |
+| Input         | Type    | Default    | Description                                                                |
+|---------------|---------|------------|----------------------------------------------------------------------------|
+| `runs-on`     | string  | *required* | Runner name                                                                |
+| `image-name`  | string  | *required* | Image name                                                                 |
+| `target`      | string  | —          | The target the digests were built from                                     |
+| `variant`     | string  | —          | Publish as a tag-suffixed variant, i.e. `alpine`                           |
+| `version`     | string  | —          | Sets `org.opencontainers.image.version`; defaults to the tag without `v`   |
+| `title`       | string  | —          | Overrides `org.opencontainers.image.title`                                 |
+| `description` | string  | —          | Overrides `org.opencontainers.image.description`                           |
+| `latest`      | boolean | `true`     | Move `:latest` (or `:<variant>`); only ever applies to a stable tag        |
+| `raw-tag`     | string  | `latest`   | Tag used on `workflow_dispatch` runs                                       |
+| `raw-tags`    | string  | —          | Extra tag directives, appended after this workflow's                       |
+| `flavor`      | string  | —          | Extra flavor directives, appended after this workflow's, so they override  |
+| `push`        | string  | —          | `"true"` / `"false"`; defaults to pushing, except for dependabot and forks |
 
 ## `notify-slack-tag.yml`
 

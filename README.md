@@ -3,7 +3,7 @@
 This repository contains the Specsnl organisation collection of GitHub Actions workflows and composite actions that can
 be reused to automate various tasks in GitHub repositories.
 
-Consumers pin by tag, i.e. `specsnl/github-actions/.github/workflows/build.yml@3.2.0`.
+Consumers pin by tag, i.e. `specsnl/github-actions/.github/workflows/build.yml@3.2.1`.
 
 ## What is in here
 
@@ -24,7 +24,7 @@ delegate everything else to the generic pair.
 
 ## Documentation
 
-- [How the image pipeline works](docs/pipeline.md) — the two phases, digests, tags and what dependabot gets
+- [How the image pipeline works](docs/pipeline.md) — the two phases, digests, tags and what dependabot and forks get
 - [Go CLI images](docs/go-cli.md) — version injection, the tag set, publishing variants
 - [PHP images](docs/php.md) — which stages are published and under what name
 - [Base images](docs/base-images.md) — why these workflows take a Dockerfile target and not a base image

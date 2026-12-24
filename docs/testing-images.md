@@ -21,7 +21,7 @@ jobs:
       - uses: docker/setup-buildx-action@v4
 
       - id: build
-        uses: specsnl/github-actions/build-image@3.2.0
+        uses: specsnl/github-actions/build-image@3.2.1
         with:
           platform: linux/amd64
           image-name: ghcr.io/specsnl/specs-cli
@@ -50,8 +50,8 @@ jobs:
 write to the registry and to the local daemon at once.
 
 `push: false` on its own is a different thing: it builds without writing to the registry, but nothing is loaded either,
-so there is no image to run. That is what dependabot already gets by default. A guard that wants to execute the binary
-wants `load`.
+so there is no image to run. That is what dependabot and forks already get by default. A guard that wants to execute
+the binary wants `load`.
 
 ## Pinning the version under test
 

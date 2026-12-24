@@ -62,7 +62,7 @@ on:
       push:
         description: >-
           Push the image to the registry by digest ("true"/"false"). Defaults to pushing, except
-          for dependabot.
+          for dependabot and pull requests from a fork.
         type: string
         required: false
       disable-apparmor:

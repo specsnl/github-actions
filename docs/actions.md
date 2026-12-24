@@ -9,24 +9,24 @@ Both assume the job has already checked out, logged in to the registry and set u
 ## `build-image`
 
 ```yaml
-- uses: specsnl/github-actions/build-image@3.2.0
+- uses: specsnl/github-actions/build-image@3.2.1
 ```
 
-| Input         | Default    | Description                                                                            |
-|---------------|------------|----------------------------------------------------------------------------------------|
-| `platform`    | *required* | Platform, i.e. `linux/amd64`                                                           |
-| `image-name`  | *required* | Image name; must already be lowercase                                                  |
-| `dockerfile`  | *required* | Dockerfile path                                                                        |
-| `context`     | `.`        | Build context path                                                                     |
-| `target`      | —          | Dockerfile stage to build; omit for the default (last) stage                           |
-| `title`       | —          | Overrides `org.opencontainers.image.title`                                             |
-| `description` | —          | Overrides `org.opencontainers.image.description`                                       |
-| `secrets`     | —          | Secrets to expose to the build (multiline)                                             |
-| `build-args`  | —          | Build-time variables (multiline `KEY=value`)                                           |
-| `push`        | —          | `"true"` / `"false"`; defaults to pushing, except for dependabot and when `load` is on |
-| `load`        | `"false"`  | Load the image into the local Docker daemon instead of pushing it by digest            |
-| `raw-tag`     | `latest`   | Tag used on `workflow_dispatch` runs, and as the local tag when `load` is on           |
-| `version`     | —          | Sets `org.opencontainers.image.version`; defaults to the version derived from the ref  |
+| Input         | Default    | Description                                                                                   |
+|---------------|------------|-----------------------------------------------------------------------------------------------|
+| `platform`    | *required* | Platform, i.e. `linux/amd64`                                                                  |
+| `image-name`  | *required* | Image name; must already be lowercase                                                         |
+| `dockerfile`  | *required* | Dockerfile path                                                                               |
+| `context`     | `.`        | Build context path                                                                            |
+| `target`      | —          | Dockerfile stage to build; omit for the default (last) stage                                  |
+| `title`       | —          | Overrides `org.opencontainers.image.title`                                                    |
+| `description` | —          | Overrides `org.opencontainers.image.description`                                              |
+| `secrets`     | —          | Secrets to expose to the build (multiline)                                                    |
+| `build-args`  | —          | Build-time variables (multiline `KEY=value`)                                                  |
+| `push`        | —          | `"true"` / `"false"`; defaults to pushing, except for dependabot, forks and when `load` is on |
+| `load`        | `"false"`  | Load the image into the local Docker daemon instead of pushing it by digest                   |
+| `raw-tag`     | `latest`   | Tag used on `workflow_dispatch` runs, and as the local tag when `load` is on                  |
+| `version`     | —          | Sets `org.opencontainers.image.version`; defaults to the version derived from the ref         |
 
 | Output    | Description                                                                                       |
 |-----------|---------------------------------------------------------------------------------------------------|
@@ -48,7 +48,7 @@ same `version` to both, or the per-platform images and the index can disagree.
 ## `create-manifest`
 
 ```yaml
-- uses: specsnl/github-actions/create-manifest@3.2.0
+- uses: specsnl/github-actions/create-manifest@3.2.1
 ```
 
 | Input         | Default    | Description                                                                                |
