@@ -2,7 +2,7 @@
 
 4.0.0 replaces every build and merge workflow, and both composite actions, with one reusable workflow, `bake.yml`. What
 to build moves out of workflow inputs into a `docker-bake.hcl` in the consuming repository. A repository that hasn't
-migrated keeps working on `@3.1.0`; there is no need to move every repository at once.
+migrated keeps working on `@3.2.1`; there is no need to move every repository at once.
 
 The migration per repository:
 
@@ -23,7 +23,7 @@ The migration per repository:
 jobs:
   build:
     name: Build
-    uses: specsnl/github-actions/.github/workflows/build.yml@3.1.0
+    uses: specsnl/github-actions/.github/workflows/build.yml@3.2.1
     strategy:
       fail-fast: false
       matrix:
@@ -39,7 +39,7 @@ jobs:
 
   merge:
     name: Merge
-    uses: specsnl/github-actions/.github/workflows/merge.yml@3.1.0
+    uses: specsnl/github-actions/.github/workflows/merge.yml@3.2.1
     needs: build
     with:
       runs-on: ubuntu-26.04
@@ -83,6 +83,7 @@ times two runners, and a merge matrix of three images, into one call.
 | `target`                                           | `target` on the target                                                                                  |
 | `build-args`                                       | `args` on the target                                                                                    |
 | `secrets` (string input)                           | The `build-secrets` secret, plus `secret = ["id=…,env=…"]` on the target                                |
+| `build-secrets` (secret, since 3.2.0)              | The same secret, but `NAME=value` lines instead of `id=value`, plus the same `secret` on the target     |
 | `version-build-arg` (Go CLI)                       | `args = { SPECS_VERSION = VERSION }`                                                                    |
 | `title`, `description`, `title-*`, `description-*` | The arguments of `specs_labels` and `specs_annotations`                                                 |
 | `variant` (Go CLI)                                 | The second argument of `specs_tags`                                                                     |
@@ -121,8 +122,8 @@ Check these against your last 3.x release before you merge the migration:
   on the platform images, and wrote a different `created` in each place.
 - **No repository fallback.** 3.x took an empty title or description, and the license, from the repository. 4.0.0
   leaves them out, so pass the title and description to `specs_labels`.
-- **Push follows the event**, not `github.actor`: pull requests from forks and dependabot pull requests that a person
-  re-runs no longer try to push. See [when nothing is pushed](pipeline.md#when-nothing-is-pushed).
+- **Push follows the event**, not `github.actor`: dependabot pull requests that a person re-runs no longer try to push.
+  Pull requests from forks don't either, as in 3.2.1. See [when nothing is pushed](pipeline.md#when-nothing-is-pushed).
 
 ## Checks and permissions
 
