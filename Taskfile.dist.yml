@@ -4,7 +4,7 @@ silent: true
 
 vars:
   # Keep these in step with lint.yml.
-  ACTIONLINT_TAG_VERSION: "1.7.12"
+  ACTIONLINT_TAG_VERSION: "1.17.1"
   SHELLCHECK_TAG_VERSION: "v0.11.0"
   ZIZMOR_VERSION: "1.32.0"
 
@@ -15,7 +15,7 @@ tasks:
       - docker run --rm
         --volume "{{.ROOT_DIR}}:/workdir"
         --workdir /workdir
-        rhysd/actionlint:{{.ACTIONLINT_TAG_VERSION}}
+        ghcr.io/kjanat/actionlint:{{.ACTIONLINT_TAG_VERSION}}
       - docker run --rm
         --volume "{{.ROOT_DIR}}:/workdir"
         --workdir /workdir

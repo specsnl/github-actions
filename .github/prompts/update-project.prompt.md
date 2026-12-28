@@ -38,7 +38,7 @@ comment, e.g. `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.
 individually — a newer major version may exist.
 3. If a newer release exists, replace the SHA with the commit SHA of that release's tag and update the version comment.
 Use the same SHA and comment everywhere the action is used.
-4. Check the `rhysd/actionlint` and `zizmorcore/zizmor` versions too: update the version (and the image digest) in
+4. Check the `kjanat/actionlint` and `zizmorcore/zizmor` versions too: update the version (and the image digest) in
 `.github/workflows/lint.yml` and the matching variables in `Taskfile.dist.yml` together.
 5. Check `git status` for all changed files. Commit separately if there are any changes.
 Commit message: `chore(deps): Update GitHub Actions versions`.
