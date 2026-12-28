@@ -20,8 +20,5 @@ jobs:
         uses: actions/checkout@v7
       - name: Register actionlint problem matcher
         run: echo "::add-matcher::.github/actionlint-matcher.json"
-      # Keep the version in step with ACTIONLINT_TAG_VERSION in Taskfile.dist.yml.
       - name: Run actionlint
-        uses: docker://ghcr.io/kjanat/actionlint:1.17.1
-        with:
-          args: -color
+        run: docker compose run --rm actionlint -color

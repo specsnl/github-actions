@@ -2,14 +2,7 @@ version: "3"
 
 silent: true
 
-vars:
-  # Keep this in step with lint.yml.
-  ACTIONLINT_TAG_VERSION: "1.17.1"
-
 tasks:
   lint:
     desc: Lint GitHub Actions workflow files using actionlint
-    cmd: docker run --rm
-      --volume "{{.ROOT_DIR}}:/workdir"
-      --workdir /workdir
-      ghcr.io/kjanat/actionlint:{{.ACTIONLINT_TAG_VERSION}}
+    cmd: docker compose run --rm actionlint

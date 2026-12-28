@@ -43,3 +43,6 @@ Such a bump still needs a release before it reaches anyone, and it is a normal c
 commit and a tag like any other. In the consuming repositories the same dependabot updates the pin on these workflows,
 and those pull requests build without publishing — see
 [what dependabot and forks get](pipeline.md#what-dependabot-and-forks-get).
+
+Dependabot also updates the actionlint image in `compose.yml`. That is the only place with its version: `lint.yml` and
+`task lint` both run that service. Consumers never get this image, so updating it needs no release.

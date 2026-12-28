@@ -1,0 +1,10 @@
+services:
+
+  actionlint:
+    profiles: ["lint"]
+    # Latest version: https://github.com/kjanat/actionlint/pkgs/container/actionlint
+    image: ghcr.io/kjanat/actionlint:1.17.1
+    network_mode: none
+    working_dir: /workdir
+    volumes:
+      - .:/workdir:ro
