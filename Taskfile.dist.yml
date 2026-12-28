@@ -2,15 +2,26 @@ version: "3"
 
 silent: true
 
+vars:
+  SHELLCHECK_TAG_VERSION: "v0.11.0"
+
 tasks:
   lint:
-    desc: Lint GitHub Actions workflow files using actionlint
-    cmd: docker compose run --rm actionlint
+    desc: Lint GitHub Actions workflow files using actionlint, and the bake scripts using shellcheck
+    cmds:
+      - docker compose run --rm actionlint
+      - docker run --rm
+        --volume "{{.ROOT_DIR}}:/workdir"
+        --workdir /workdir
+        koalaman/shellcheck:{{.SHELLCHECK_TAG_VERSION}}
+        bake/*/*.sh bake/test/*.sh
 
   test:
-    desc: Run the bake/specs.hcl fixture tests
-    cmd: bake/test/run.sh
+    desc: Run the bake/specs.hcl fixture tests and the plan tests
+    cmds:
+      - bake/test/run.sh
+      - bake/test/vars.sh
 
   test:update:
-    desc: Rewrite the expected output of the bake/specs.hcl fixture tests
+    desc: Rewrite the expected output of the specs.hcl fixture tests
     cmd: bake/test/run.sh --update
