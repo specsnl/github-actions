@@ -21,6 +21,4 @@ jobs:
       - name: Register actionlint problem matcher
         run: echo "::add-matcher::.github/actionlint-matcher.json"
       - name: Run actionlint
-        uses: docker://rhysd/actionlint:latest
-        with:
-          args: -color
+        run: docker compose run --rm actionlint -color
