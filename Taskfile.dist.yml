@@ -6,3 +6,11 @@ tasks:
   lint:
     desc: Lint GitHub Actions workflow files using actionlint
     cmd: docker compose run --rm actionlint
+
+  test:
+    desc: Run the bake/specs.hcl fixture tests
+    cmd: bake/test/run.sh
+
+  test:update:
+    desc: Rewrite the expected output of the bake/specs.hcl fixture tests
+    cmd: bake/test/run.sh --update
